@@ -1,0 +1,225 @@
+{
+  "n_rows": 768,
+  "prevalence": 0.3489583333333333,
+  "duplicates": 0,
+  "complete_case_rows": 392,
+  "missing_pct": {
+    "Glucose": 0.7,
+    "BloodPressure": 4.6,
+    "SkinThickness": 29.6,
+    "Insulin": 48.7,
+    "BMI": 1.4
+  },
+  "outcome_rate_by_missing": {
+    "Insulin": {
+      "missing": 0.3689839572192513,
+      "present": 0.3299492385786802
+    },
+    "SkinThickness": {
+      "missing": 0.3876651982378855,
+      "present": 0.33271719038817005
+    },
+    "BloodPressure": {
+      "missing": 0.45714285714285713,
+      "present": 0.34379263301500684
+    }
+  },
+  "split": {
+    "train": 614,
+    "test": 154,
+    "train_pos": 214,
+    "test_pos": 54
+  },
+  "best_params": {
+    "Logistic Regression": {
+      "class_weight": "balanced",
+      "C": 0.1
+    },
+    "SVM (RBF)": {
+      "gamma": 0.01,
+      "class_weight": null,
+      "C": 3
+    },
+    "Random Forest": {
+      "min_samples_leaf": 3,
+      "max_features": 0.5,
+      "max_depth": 3,
+      "class_weight": "balanced"
+    },
+    "Gradient Boosting": {
+      "subsample": 0.7,
+      "n_estimators": 100,
+      "max_depth": 2,
+      "learning_rate": 0.03
+    }
+  },
+  "best_calibration": {
+    "Logistic Regression": "sigmoid",
+    "SVM (RBF)": "sigmoid",
+    "Random Forest": "sigmoid",
+    "Gradient Boosting": "none"
+  },
+  "selection": {
+    "best_by_oof_pr_auc": "SVM (RBF)",
+    "diff_vs_LR": 0.011768954255859554,
+    "diff_ci95": [
+      -0.009504236566081122,
+      0.0337994372073741
+    ]
+  },
+  "final_model": "Logistic Regression",
+  "final_calibration": "sigmoid",
+  "thresholds": {
+    "t_low": 0.1589,
+    "t_high": 0.3707,
+    "low_recall_target": 0.95,
+    "high_ppv_target": 0.65
+  },
+  "final_test_bootstrap_95ci": {
+    "pr_auc": [
+      0.5514968738869264,
+      0.8073327826046802
+    ],
+    "roc_auc": [
+      0.7466470897615708,
+      0.8814072044012617
+    ],
+    "recall_at_tlow": [
+      0.904739010989011,
+      1.0
+    ],
+    "specificity_at_tlow": [
+      0.41995918367346935,
+      0.616822429906542
+    ],
+    "brier": [
+      0.13555856920636433,
+      0.20800144700285497
+    ],
+    "ece": [
+      0.07105667051536312,
+      0.1748911190287313
+    ]
+  },
+  "learning_curve": {
+    "sizes": [
+      73,
+      133,
+      192,
+      252,
+      312,
+      371,
+      431,
+      491
+    ],
+    "train": [
+      0.8447217220372112,
+      0.7537703251327328,
+      0.7428250641356006,
+      0.7335488076220742,
+      0.7493963839241568,
+      0.7504589337613886,
+      0.74251113260482,
+      0.7441814581428208
+    ],
+    "val": [
+      0.6898624235780921,
+      0.7083636141080011,
+      0.7263621644270677,
+      0.7232281659496435,
+      0.7230244645435487,
+      0.7371929136510242,
+      0.7405142744114079,
+      0.7430234037365147
+    ]
+  },
+  "robustness": {
+    "ablation_pr_auc_cv": {
+      "Median + missing-indicators (chosen)": {
+        "mean": 0.736908361825323,
+        "std": 0.058761030608343354
+      },
+      "Median, no indicators": {
+        "mean": 0.7412828464359325,
+        "std": 0.059380708594279484
+      },
+      "Mean imputation": {
+        "mean": 0.7413963253996675,
+        "std": 0.05981268578179849
+      },
+      "KNN imputation (k=5)": {
+        "mean": 0.7405325289434708,
+        "std": 0.05673470293996277
+      },
+      "Complete-case only (n=322 of 614)": {
+        "mean": 0.7393105247907694,
+        "std": 0.06644045176959298
+      },
+      "Naive: keep zeros as real values": {
+        "mean": 0.732361527167718,
+        "std": 0.06068908728104733
+      },
+      "Drop Insulin + SkinThickness (49% / 30% missing)": {
+        "mean": 0.7424053442475145,
+        "std": 0.06368277646194064
+      },
+      "Drop DiabetesPedigreeFunction (proxy for family history)": {
+        "mean": 0.7369663048135405,
+        "std": 0.05920095287844079
+      },
+      "Drop Age + Pregnancies (demographic proxies)": {
+        "mean": 0.7236855859649154,
+        "std": 0.056387468872548564
+      }
+    },
+    "missingness_stress": [
+      {
+        "extra_missing_frac": 0,
+        "pr_auc": 0.6812630422861594,
+        "recall_at_tlow": 0.9629629629629627,
+        "brier": 0.1696913363145921
+      },
+      {
+        "extra_missing_frac": 0.1,
+        "pr_auc": 0.6637786953961299,
+        "recall_at_tlow": 0.9660493827160491,
+        "brier": 0.1746733131037104
+      },
+      {
+        "extra_missing_frac": 0.2,
+        "pr_auc": 0.6472713122669479,
+        "recall_at_tlow": 0.9586419753086417,
+        "brier": 0.1802654654598287
+      },
+      {
+        "extra_missing_frac": 0.3,
+        "pr_auc": 0.620659009201255,
+        "recall_at_tlow": 0.9629629629629629,
+        "brier": 0.1886202179198994
+      },
+      {
+        "extra_missing_frac": 0.5,
+        "pr_auc": 0.5858852536884385,
+        "recall_at_tlow": 0.9759259259259258,
+        "brier": 0.19963630813576802
+      }
+    ],
+    "age_shift": {
+      "n_train_young": 417,
+      "n_eval_over40": 97,
+      "eval_prevalence": 0.5670103092783505,
+      "trained_on_age<=30": {
+        "pr_auc": 0.6315066417869483,
+        "recall_at_tlow": 1.0,
+        "brier": 0.3094210430940109,
+        "mean_pred": 0.7870976965335643
+      },
+      "control_random_same_size": {
+        "pr_auc": 0.6736507854337918,
+        "recall_at_tlow": 0.9624242424242423,
+        "brier": 0.24809215498334286,
+        "mean_pred": 0.5289366536466867
+      }
+    }
+  }
+}
